@@ -28,6 +28,8 @@ jobs:
         working-directory: ruby
       - run: bundle exec rspec
         working-directory: ruby
+      - run: bundle exec rake
+        working-directory: ruby
   dotnet:
     runs-on: windows-2022
     steps:
