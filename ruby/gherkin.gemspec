@@ -12,11 +12,11 @@ Gem::Specification.new do |s|
   s.required_ruby_version = ">= 1.9.3"
 
   s.add_development_dependency 'bundler'
-  s.add_development_dependency 'rake',      '~> 10.5'
+  s.add_development_dependency 'rake',      '~> 12.3.3'
   s.add_development_dependency 'rspec',     '~> 3.5'
 
   # For coverage reports
-  s.add_development_dependency 'coveralls', '~> 0.8.7', '< 0.8.8'
+  s.add_development_dependency 'coveralls', '~> 0.8.23'
 
   s.rubygems_version = ">= 1.6.1"
   s.files            = `git ls-files`.split("\n").reject {|path| path =~ /\.gitignore$/ }
