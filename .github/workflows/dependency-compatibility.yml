@@ -39,7 +39,9 @@ jobs:
         working-directory: dotnet
       - run: nuget install NUnit.Runners -Version 2.6.3 -OutputDirectory packages -NonInteractive
         working-directory: dotnet
-      - run: msbuild Gherkin.CSharp.sln /p:Configuration=Debug
+      - run: nuget install Microsoft.NETFramework.ReferenceAssemblies.net45 -Version 1.0.3 -OutputDirectory packages -NonInteractive
+        working-directory: dotnet
+      - run: msbuild Gherkin.CSharp.sln /p:Configuration=Debug "/p:TargetFrameworkRootPath=$PWD\packages\Microsoft.NETFramework.ReferenceAssemblies.net45.1.0.3\build"
         working-directory: dotnet
       - run: packages/NUnit.Runners.2.6.3/tools/nunit-console.exe -noxml -nologo -stoponerror Gherkin.Specs/bin/Debug/Gherkin.Specs.dll
         working-directory: dotnet
