@@ -1,0 +1,31 @@
+name: Dependency audit
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 8
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '2.7'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Resolve Ruby dependencies
+        run: bundle install
+        working-directory: ruby
+      - name: Resolve Maven dependencies including tests
+        run: mvn --batch-mode org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom -DincludeTestScope=true -DoutputName=bom.cdx
+        working-directory: java
+      - name: Install OSV scanner
+        run: go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
+      - name: Audit Java, Ruby and .NET
+        run: osv-scanner scan source -L java/target/bom.cdx.json -L ruby/Gemfile.lock -L dotnet/Gherkin.CLI/packages.config -L dotnet/Gherkin.Specs/packages.config -L dotnet/.nuget/packages.config
